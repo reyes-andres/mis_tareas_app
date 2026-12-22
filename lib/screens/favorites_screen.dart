@@ -13,7 +13,13 @@ class FavoritesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('Favoritas (${favorites.length})')),
       body: favorites.isEmpty
-          ? const Center(child: Text('Todavía no tienes tareas favoritas.'))
+          ? const Center(
+        child: Text(
+          'Todavía no tienes tareas favoritas.\n'
+              'Toca la estrella de una tarea para agregarla aquí.',
+          textAlign: TextAlign.center,
+        ),
+      )
           : ListView.builder(
         itemCount: favorites.length,
         itemBuilder: (context, index) => TaskCard(task: favorites[index]),
