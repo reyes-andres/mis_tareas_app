@@ -4,6 +4,7 @@ import '../models/user.dart';
 import '../services/api_service.dart';
 import '../widgets/error_view.dart';
 import '../widgets/user_card.dart';
+import 'user_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,7 +48,15 @@ class _HomeScreenState extends State<HomeScreen> {
           final users = snapshot.data ?? [];
           return ListView.builder(
             itemCount: users.length,
-            itemBuilder: (context, index) => UserCard(user: users[index]),
+            itemBuilder: (context, index) => UserCard(
+              user: users[index],
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => UserDetailScreen(user: users[index]),
+                ),
+              ),
+            ),
           );
         },
       ),
