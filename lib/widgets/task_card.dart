@@ -23,7 +23,10 @@ class TaskCard extends StatelessWidget {
         subtitle: Text(task.completed ? 'Completada' : 'Pendiente'),
         trailing: IconButton(
           tooltip: isFavorite ? 'Quitar de favoritas' : 'Agregar a favoritas',
-          icon: Icon(isFavorite ? Icons.star : Icons.star_border),
+          icon: Icon(
+            isFavorite ? Icons.star : Icons.star_border,
+            color: isFavorite ? Colors.amber : null,
+          ),
           onPressed: () => context.read<FavoritesProvider>().toggle(task),
         ),
       ),
