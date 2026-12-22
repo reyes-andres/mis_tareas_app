@@ -4,6 +4,7 @@ import '../models/user.dart';
 import '../services/api_service.dart';
 import '../widgets/error_view.dart';
 import '../widgets/user_card.dart';
+import 'favorites_screen.dart';
 import 'user_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -32,7 +33,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Equipo')),
+      appBar: AppBar(
+        title: const Text('Equipo'),
+        actions: [
+          IconButton(
+            tooltip: 'Favoritas',
+            icon: const Icon(Icons.star),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const FavoritesScreen()),
+            ),
+          ),
+        ],
+      ),
       body: FutureBuilder<List<User>>(
         future: _users,
         builder: (context, snapshot) {
