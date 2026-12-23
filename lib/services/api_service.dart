@@ -11,9 +11,9 @@ class ApiService {
   Future<List<dynamic>> _getList(String path) async {
     final response = await http
         .get(
-          Uri.parse('$_baseUrl$path'),
-          headers: {'Accept': 'application/json'},
-        )
+      Uri.parse('$_baseUrl$path'),
+      headers: {'Accept': 'application/json'},
+    )
         .timeout(const Duration(seconds: 5));
 
     if (response.statusCode != 200) {
@@ -33,6 +33,18 @@ class ApiService {
     final data = await _getList('/todos?userId=$userId');
     return data
         .map((item) => Task.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<List<Task>> searchTasks(
+      String text, {
+        required bool onlyPending,
+      }) async {
+    final data = await _getList('/todos');
+    return data
+        .map((item) => Task.fromJson(item as Map<String, dynamic>))
+        .where((task) => task.title.toLowerCase().contains(text.toLowerCase()))
+        .where((task) => !onlyPending || !task.completed)
         .toList();
   }
 }

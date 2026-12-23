@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../widgets/error_view.dart';
 import '../widgets/user_card.dart';
 import 'favorites_screen.dart';
+import 'search_screen.dart';
 import 'user_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -36,6 +37,14 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Equipo'),
         actions: [
+          IconButton(
+            tooltip: 'Buscar',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
           IconButton(
             tooltip: 'Favoritas',
             icon: const Icon(Icons.star),
