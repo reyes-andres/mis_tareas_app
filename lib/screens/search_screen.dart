@@ -66,7 +66,10 @@ class _SearchScreenState extends State<SearchScreen> {
                   SwitchListTile(
                     title: const Text('Solo pendientes'),
                     value: _onlyPending,
-                    onChanged: (value) => setState(() => _onlyPending = value),
+                    onChanged: (value) {
+                      setState(() => _onlyPending = value);
+                      if (_results != null) _search();
+                    },
                   ),
                   FilledButton.icon(
                     onPressed: _search,
